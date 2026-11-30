@@ -4,29 +4,34 @@ AddDefaultCharset UTF-8
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # Enforce HTTPS (safe behind proxies/Cloudflare)
+  # 1. Single-hop redirect /index.html or /index to canonical root /
+  RewriteCond %{THE_REQUEST} \s/+index(\.html)?[\s?#] [NC]
+  RewriteRule ^ https://www.dubaiexpressvisas.com/ [R=301,L]
+
+  # 2. Single-hop redirect /page.html to canonical /page (skip include/ partials)
+  RewriteCond %{THE_REQUEST} \s/+([^\s?]+?)\.html[\s?] [NC]
+  RewriteCond %{REQUEST_URI} !^/include/ [NC]
+  RewriteRule ^ https://www.dubaiexpressvisas.com/%1 [R=301,L,NE]
+
+  # 3. Strip trailing slashes on non-directory URLs (/page/ -> /page)
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{THE_REQUEST} \s/+([^\s?]+?)/+[\s?] [NC]
+  RewriteRule ^ https://www.dubaiexpressvisas.com/%1 [R=301,L,NE]
+
+  # 4. Enforce HTTPS (safe behind proxies/Cloudflare)
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
   RewriteCond %{HTTP_HOST} ^(www\.)?dubaiexpressvisas\.com$ [NC]
   RewriteRule ^ https://www.dubaiexpressvisas.com%{REQUEST_URI} [R=301,L]
 
-  # Enforce www canonical host
+  # 5. Enforce www canonical host
   RewriteCond %{HTTP_HOST} ^dubaiexpressvisas\.com$ [NC]
   RewriteRule ^ https://www.dubaiexpressvisas.com%{REQUEST_URI} [R=301,L]
 
-  # Redirect /index.html (and /index) to /
-  RewriteCond %{THE_REQUEST} \s/+index(\.html)?[\s?#] [NC]
-  RewriteRule ^ / [R=301,L]
-
-  # Redirect /page.html to /page (skip include/ partials fetched by JS)
-  RewriteCond %{THE_REQUEST} \s/+([^\s?]+)\.html[\s?] [NC]
-  RewriteCond %{REQUEST_URI} !^/include/ [NC]
-  RewriteRule ^ /%1 [R=301,L,NE]
-
-  # Serve /page from page.html
+  # 6. Serve extensionless /page from page.html
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_FILENAME}.html -f
-  RewriteRule ^(.+?)/?$ $1.html [L]
+  RewriteRule ^(.+?)$ $1.html [L]
 </IfModule>
 
 # Compression for faster Core Web Vitals
