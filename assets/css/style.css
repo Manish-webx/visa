@@ -1488,9 +1488,15 @@ button.btn.px-3 {
 }
 
 .blog-thumb {
-  height: 220px;
+  height: 200px;
   overflow: hidden;
   position: relative;
+}
+
+.blog-thumb picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .blog-thumb img {
@@ -1526,18 +1532,19 @@ button.btn.px-3 {
 }
 
 .blog-meta {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: #94a3b8;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 6px 12px;
 }
 
 .blog-title {
-  font-size: 1.25rem;
-  line-height: 1.35;
-  margin-bottom: 12px;
+  font-size: 1.14rem;
+  line-height: 1.38;
+  margin-bottom: 10px;
 }
 
 .blog-title a {
