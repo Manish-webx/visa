@@ -70,6 +70,7 @@ try {
     // Email Settings
     $mail->setFrom('info@cognivicdigital.com', 'Dubai Visa Assistance');
     $mail->addAddress('manishkushwahaf7@gmail.com', $name); // Add a recipient
+    $mail->addAddress('rankmator@gmail.com', $name); // Add a recipient
     $mail->Subject = 'New Dubai Visa Inquiry — ' . $name;
     $mail->MsgHTML($body);
     $mail->IsHTML(true);
