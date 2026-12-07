@@ -28,7 +28,33 @@ document.addEventListener('DOMContentLoaded', async () => {
   initTrackerTool();
   initPricingToggle();
   initCountrySearch();
+  initScheduledBlogs();
 });
+
+/* ---------------- Pure HTML/JS Daily Blog Scheduler ---------------- */
+function initScheduledBlogs() {
+  const grid = document.getElementById('blogGrid');
+  if (!grid) return;
+
+  const now = Date.now();
+  const cards = Array.from(grid.querySelectorAll('[data-publish-at]'));
+  let firstVisible = true;
+
+  cards.forEach((card) => {
+    const publishAt = Date.parse(card.dataset.publishAt);
+    if (!Number.isNaN(publishAt) && publishAt <= now) {
+      card.classList.remove('d-none');
+      const badge = card.querySelector('.blog-category-tag');
+      if (badge) {
+        const cleanTag = badge.textContent.replace(/^Latest\s*•\s*/i, '').trim();
+        badge.textContent = firstVisible ? `Latest • ${cleanTag}` : cleanTag;
+      }
+      firstVisible = false;
+    } else if (!Number.isNaN(publishAt)) {
+      card.classList.add('d-none');
+    }
+  });
+}
 
 /* ---------------- Include Header & Footer Loader ---------------- */
 async function loadIncludes() {
