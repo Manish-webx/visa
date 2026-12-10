@@ -116,9 +116,18 @@ img {
 .top-bar a {
   color: #cbd5e1;
   font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 
-.top-bar a:hover {
+.top-bar a strong {
+  color: #ffffff;
+  transition: var(--transition);
+}
+
+.top-bar a:hover,
+.top-bar a:hover strong {
   color: var(--gold-light);
 }
 
