@@ -38,10 +38,9 @@ Built strictly with **HTML5, CSS3, Bootstrap 5, JavaScript, and Bootstrap Icons*
 ```text
 dubai-visa-website/
 │
-├── index.html                          # Homepage (Express Fast-Track, Interactive Pricing Matrix, Live Tracker, Country Search)
+├── index.html                          # Homepage (Express Fast-Track, Interactive Pricing Matrix, Country Search)
 ├── about.html                          # About Us & Company Philosophy
 ├── contact.html                        # Contact Channels, Online Inquiry & Support Desk
-├── track.html                          # Live Visa Application Status Tracker (Ref & Passport lookup)
 ├── visa-requirements.html              # Comprehensive Document Checklist & Photo Specifications
 ├── faq.html                            # Categorized FAQ with Live Search & Structured Schema
 ├── privacy-policy.html                 # Privacy Policy & Document Protection Terms

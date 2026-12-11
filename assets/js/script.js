@@ -25,7 +25,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   initContactForm();
   initWhatsAppButtons();
   initFaqSearch();
-  initTrackerTool();
   initPricingToggle();
   initCountrySearch();
   initScheduledBlogs();
@@ -298,106 +297,6 @@ function initPricingToggle() {
     regularBadges.forEach(el => el.classList.toggle('d-none', isExpress));
     expressBadges.forEach(el => el.classList.toggle('d-none', !isExpress));
   });
-}
-
-/* ---------------- Application Status Tracker Tool ---------------- */
-function initTrackerTool() {
-  const refForm = document.getElementById('trackRefForm');
-  const passForm = document.getElementById('trackPassportForm');
-  const resultDiv = document.getElementById('trackerResult');
-
-  if (refForm) {
-    refForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const refInput = document.getElementById('trackRefInput')?.value.trim();
-      if (!refInput) return;
-      displayTrackerResult(refInput, 'Reference Number', 'India', 'Dubai 30 Days Express Visa');
-    });
-  }
-
-  if (passForm) {
-    passForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const passInput = document.getElementById('trackPassInput')?.value.trim();
-      const nationality = document.getElementById('trackNationalityInput')?.value || 'International';
-      if (!passInput) return;
-      displayTrackerResult(passInput, 'Passport Number', nationality, 'Dubai Tourist Visa');
-    });
-  }
-
-  function displayTrackerResult(id, type, nationality, visaCategory) {
-    if (!resultDiv) return;
-    resultDiv.classList.remove('d-none');
-    resultDiv.innerHTML = `
-      <div class="card border-0 rounded-4 p-4 bg-white shadow-sm border-top border-4 border-gold">
-        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 pb-3 border-bottom">
-          <div>
-            <span class="text-muted small d-block">Search by ${type}:</span>
-            <h5 class="fw-bold text-navy mb-0">${escapeHtml(id)}</h5>
-          </div>
-          <div class="text-end">
-            <span class="badge bg-success-subtle text-success px-3 py-2 rounded-pill fw-bold">
-              <i class="bi bi-check-circle-fill me-1"></i> Application Active
-            </span>
-          </div>
-        </div>
-
-        <div class="row g-3 mb-4 text-muted small">
-          <div class="col-sm-4">
-            <span>Visa Category:</span>
-            <strong class="d-block text-navy">${visaCategory}</strong>
-          </div>
-          <div class="col-sm-4">
-            <span>Nationality:</span>
-            <strong class="d-block text-navy">${escapeHtml(nationality)}</strong>
-          </div>
-          <div class="col-sm-4">
-            <span>Latest Update:</span>
-            <strong class="d-block text-navy">Document Verification Passed</strong>
-          </div>
-        </div>
-
-        <!-- Timeline Progress -->
-        <h6 class="fw-bold text-navy mb-3">Live Processing Milestones:</h6>
-        <div class="tracker-timeline">
-          <div class="timeline-step completed">
-            <div class="step-icon"><i class="bi bi-check2"></i></div>
-            <div class="step-content">
-              <strong>1. Application Received</strong>
-              <p class="text-muted small mb-0">Applicant file registered in portal database.</p>
-            </div>
-          </div>
-          <div class="timeline-step completed">
-            <div class="step-icon"><i class="bi bi-check2"></i></div>
-            <div class="step-content">
-              <strong>2. Pre-Submission Document Check</strong>
-              <p class="text-muted small mb-0">Passport scan clarity & photograph verified against GDRFA standards.</p>
-            </div>
-          </div>
-          <div class="timeline-step active">
-            <div class="step-icon"><i class="bi bi-hourglass-split"></i></div>
-            <div class="step-content">
-              <strong>3. Under Immigration Processing</strong>
-              <p class="text-muted small mb-0">Application lodged through authorized UAE immigration channels.</p>
-            </div>
-          </div>
-          <div class="timeline-step">
-            <div class="step-icon"><i class="bi bi-file-earmark-pdf"></i></div>
-            <div class="step-content">
-              <strong>4. Electronic Visa Issuance</strong>
-              <p class="text-muted small mb-0">Approved electronic visa PDF sent via Email and WhatsApp.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="mt-4 pt-3 border-top d-flex flex-wrap justify-content-between align-items-center gap-2">
-          <span class="text-muted small"><i class="bi bi-info-circle me-1"></i> Need live agent update?</span>
-          <a href="#" class="btn btn-whatsapp btn-sm dynamic-whatsapp-link"><i class="bi bi-whatsapp me-1"></i> Ask Coordinator on WhatsApp</a>
-        </div>
-      </div>
-    `;
-    resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
 }
 
 /* ---------------- Country Eligibility Search Filter ---------------- */
